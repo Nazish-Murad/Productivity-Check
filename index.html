@@ -3,511 +3,301 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Productivity Intelligence v12.0</title>
+  <title>Productivity Intelligence Dashboard</title>
   <style>
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-family: Arial, sans-serif;
       color: #f8fafc;
       background:
-        radial-gradient(circle at 15% 10%, rgba(59,130,246,0.28), transparent 28%),
-        radial-gradient(circle at 85% 85%, rgba(239,68,68,0.22), transparent 28%),
-        linear-gradient(135deg, #020617, #0f172a 55%, #111827);
+        radial-gradient(circle at 20% 5%, rgba(56,189,248,0.20), transparent 30%),
+        radial-gradient(circle at 90% 90%, rgba(239,68,68,0.18), transparent 28%),
+        linear-gradient(135deg, #020617, #0f172a);
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 22px;
-      overflow-x: hidden;
-    }
-
-    .shell {
-      width: 100%;
-      max-width: 1120px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 18px;
-    }
-
-    .card {
-      background: rgba(255,255,255,0.075);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 26px;
+      align-items: center;
       padding: 24px;
-      box-shadow: 0 35px 90px rgba(0,0,0,0.42);
-      backdrop-filter: blur(16px);
+      overflow: hidden;
     }
 
-    .header {
-      grid-column: 1 / -1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      font-weight: 950;
-      font-size: 21px;
-      color: #020617;
-      background: linear-gradient(135deg, #93c5fd, #ffffff);
-      box-shadow: 0 0 35px rgba(147,197,253,0.35);
+    .dashboard {
+      width: 100%;
+      max-width: 980px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: 0 35px 100px rgba(0,0,0,0.45);
     }
 
     h1 {
+      text-align: center;
       margin: 0;
-      font-size: 30px;
-      letter-spacing: -0.5px;
+      font-size: 42px;
+      letter-spacing: -1px;
     }
 
-    .sub {
-      color: #94a3b8;
-      margin-top: 5px;
-      font-size: 14px;
+    .subtitle {
+      text-align: center;
+      color: #38bdf8;
+      margin: 8px 0 28px;
+      font-size: 18px;
     }
 
-    .pill {
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.08);
+    .scan {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border: 1px solid rgba(34,197,94,0.35);
+      background: rgba(34,197,94,0.08);
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .radar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid #22c55e;
+      position: relative;
+      box-shadow: 0 0 30px rgba(34,197,94,0.35);
+    }
+
+    .radar::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(34,197,94,0.65);
+    }
+
+    .radar::after {
+      content: "";
+      position: absolute;
+      width: 35px;
+      height: 2px;
+      background: #22c55e;
+      top: 35px;
+      left: 35px;
+      transform-origin: left center;
+      animation: rotate 1.6s linear infinite;
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .scan h2 {
+      margin: 0;
+      color: #4ade80;
+      font-size: 26px;
+    }
+
+    .scan p {
+      margin: 5px 0 0;
       color: #cbd5e1;
-      padding: 10px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      white-space: nowrap;
     }
 
-    h2 {
-      margin: 0 0 14px;
-      font-size: 20px;
+    .diagnostics {
+      border: 1px solid rgba(56,189,248,0.35);
+      background: rgba(2, 6, 23, 0.65);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .diagnostics h2 {
+      margin: 0 0 18px;
+      color: #38bdf8;
+      font-size: 26px;
     }
 
     .terminal {
-      min-height: 440px;
-      background: rgba(0,0,0,0.46);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 20px;
-      padding: 18px;
-      font-family: Consolas, Menlo, Monaco, monospace;
-      font-size: 14px;
-      line-height: 1.75;
-      color: #d1fae5;
-      overflow: hidden;
-    }
-
-    .line {
-      opacity: 0;
-      animation: fade 0.25s forwards;
-    }
-
-    .green { color: #86efac; }
-    .yellow { color: #fde68a; }
-    .red { color: #fca5a5; }
-    .blue { color: #bfdbfe; }
-
-    @keyframes fade {
-      to { opacity: 1; }
-    }
-
-    .progress-area {
-      margin-top: 18px;
-    }
-
-    .progress-title {
-      display: flex;
-      justify-content: space-between;
-      color: #cbd5e1;
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
-
-    .bar {
-      height: 12px;
-      background: rgba(255,255,255,0.14);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .fill {
-      width: 0;
-      height: 100%;
-      background: linear-gradient(90deg, #ffffff, #93c5fd);
-      border-radius: 999px;
-      transition: width 0.25s linear;
-    }
-
-    .meter {
-      display: grid;
-      place-items: center;
-      min-height: 270px;
-    }
-
-    .circle {
-      width: 215px;
-      height: 215px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: conic-gradient(#ffffff 0deg, rgba(255,255,255,0.12) 0deg);
-      position: relative;
-      box-shadow: 0 0 50px rgba(255,255,255,0.08);
-    }
-
-    .circle::after {
-      content: "";
-      position: absolute;
-      width: 168px;
-      height: 168px;
-      border-radius: 50%;
-      background: #0f172a;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .score {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-    }
-
-    .score strong {
-      display: block;
-      font-size: 48px;
-      line-height: 1;
-    }
-
-    .score span {
-      color: #94a3b8;
-      font-size: 13px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .stat {
-      padding: 14px;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.055);
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .stat small {
-      color: #94a3b8;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .stat strong {
-      font-size: 24px;
-    }
-
-    .alert {
-      margin-top: 18px;
-      padding: 15px;
-      border-radius: 18px;
-      background: rgba(245,158,11,0.14);
-      border: 1px solid rgba(245,158,11,0.3);
-      color: #fde68a;
-      line-height: 1.55;
-    }
-
-    .reveal {
-      display: none;
-      grid-column: 1 / -1;
-      text-align: center;
-      animation: reveal 0.65s ease forwards;
-    }
-
-    @keyframes reveal {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .big {
-      font-size: 44px;
-      line-height: 1.1;
-      margin: 2px 0 10px;
-      letter-spacing: -0.8px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #ffffff;
-      color: #0f172a;
-      padding: 14px 24px;
-      border-radius: 999px;
-      font-weight: 950;
+      font-family: Consolas, Monaco, monospace;
       font-size: 18px;
-      margin: 12px 0 18px;
-    }
-
-    .text {
-      max-width: 780px;
-      margin: 0 auto;
-      color: #e5e7eb;
       line-height: 1.7;
+      white-space: pre-line;
     }
 
-    .rank {
-      max-width: 720px;
-      margin: 22px auto;
-      text-align: left;
-      line-height: 1.9;
+    .green { color: #4ade80; }
+    .yellow { color: #facc15; }
+    .blue { color: #38bdf8; }
+    .pink { color: #f472b6; }
+
+    .conclusion {
+      border: 1px solid rgba(248,113,113,0.35);
+      background: rgba(127,29,29,0.18);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 26px;
+    }
+
+    .conclusion h2 {
+      margin: 0 0 10px;
+      color: #f87171;
+      font-size: 26px;
+    }
+
+    .conclusion p {
+      margin: 6px 0;
       color: #e5e7eb;
-      background: rgba(0,0,0,0.2);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 18px;
-      padding: 18px;
+      font-size: 18px;
     }
 
     .buttons {
       position: relative;
-      min-height: 105px;
-      margin-top: 18px;
+      min-height: 92px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 26px;
     }
 
     button {
-      border: 0;
-      border-radius: 999px;
-      padding: 15px 24px;
-      margin: 10px;
-      font-size: 15px;
+      border: none;
+      border-radius: 18px;
+      padding: 22px 34px;
+      min-width: 260px;
+      font-size: 22px;
       font-weight: 900;
       cursor: pointer;
-      transition: transform 0.18s ease, left 0.16s ease, top 0.16s ease;
+      transition: transform 0.2s ease, left 0.16s ease, top 0.16s ease;
     }
 
-    button:hover {
-      transform: scale(1.06);
+    button:hover { transform: scale(1.04); }
+
+    #workBtn {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: white;
+      box-shadow: 0 0 35px rgba(34,197,94,0.28);
     }
 
-    #promise {
-      background: white;
-      color: #0f172a;
-    }
-
-    #wrong {
-      background: #ef4444;
+    #appealBtn {
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
       color: white;
       position: relative;
+      box-shadow: 0 0 35px rgba(239,68,68,0.28);
     }
 
-    .msg {
-      min-height: 30px;
-      font-weight: 800;
-      color: #f8fafc;
-      margin-top: 10px;
-    }
-
-    .footer {
-      grid-column: 1 / -1;
+    .message {
       text-align: center;
-      color: #94a3b8;
-      font-size: 12px;
-      margin-top: -2px;
+      min-height: 28px;
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #f8fafc;
     }
 
-    @media (max-width: 880px) {
-      .shell { grid-template-columns: 1fr; }
-      .header { flex-direction: column; align-items: flex-start; }
-      .stats { grid-template-columns: 1fr; }
-      .big { font-size: 32px; }
-      .terminal { min-height: 360px; font-size: 13px; }
+    .note {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 760px) {
+      body { overflow: auto; }
+      h1 { font-size: 30px; }
+      .subtitle { font-size: 15px; }
+      .terminal { font-size: 14px; }
+      .buttons {
+        flex-direction: column;
+        gap: 12px;
+      }
+      button {
+        min-width: 100%;
+        font-size: 18px;
+      }
+      .dashboard { padding: 22px; }
     }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <section class="card header">
-      <div class="brand">
-        <div class="logo">AI</div>
-        <div>
-          <h1>AI Productivity Intelligence v12.0</h1>
-          <div class="sub">Large Productivity Model · private beta · totally scientific</div>
-        </div>
-      </div>
-      <div class="pill">Diagnostic scan running</div>
-    </section>
 
-    <section class="card">
-      <h2>Live Analysis Console</h2>
-      <div class="terminal" id="terminal"></div>
+  <main class="dashboard">
+    <h1>Productivity Intelligence Dashboard</h1>
+    <div class="subtitle">Experimental workplace focus analyzer · beta model</div>
 
-      <div class="progress-area">
-        <div class="progress-title">
-          <span>Loading Large Productivity Model</span>
-          <span id="pct">0%</span>
-        </div>
-        <div class="bar"><div class="fill" id="loading"></div></div>
+    <section class="scan">
+      <div class="radar"></div>
+      <div>
+        <h2>Live scan: colleague detected</h2>
+        <p>Analyzing productivity patterns in real time...</p>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Behavioral Risk Meter</h2>
-      <div class="meter">
-        <div class="circle" id="circle">
-          <div class="score">
-            <strong id="score">0%</strong>
-            <span>procrastination probability</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><small>Git commits today</small><strong>0</strong></div>
-        <div class="stat"><small>Coffee consumed</small><strong>7 cups</strong></div>
-        <div class="stat"><small>Browser tabs</small><strong>48</strong></div>
-        <div class="stat"><small>Actual coding</small><strong>0.5 bug</strong></div>
-      </div>
-
-      <div class="alert">
-        Alert: the phrase “I’ll start after this one thing” has been detected multiple times.
+    <section class="diagnostics">
+      <h2>System Diagnostics</h2>
+      <div class="terminal">
+<span class="blue">[init]</span>   Loading AI Productivity Model v7.3...
+<span class="green">[ok]</span>     Browser tab entropy measured.
+<span class="green">[ok]</span>     Coffee-break frequency calibrated.
+<span class="yellow">[warn]</span>   Detected phrase: "I'll do it in 5 minutes."
+<span class="yellow">[warn]</span>   Detected 3-hour gap after "quick check."
+<span class="green">[ok]</span>     Deadline stress signal acquired.
+<span class="blue">[scan]</span>   Comparing against global procrastination database...
+<span class="pink">[result]</span> Pattern match found: <b>Senior Delay Engineer</b>.
       </div>
     </section>
 
-    <section class="card reveal" id="reveal">
-      <div class="big">Professional Procrastinator Detected</div>
-      <div class="badge">Chief Executive Procrastination Officer — CEPO</div>
-
-      <p class="text">
-        AI confidence: <strong>99.98%</strong>. Subject shows exceptional talent in strategic delay,
-        advanced coffee-based planning, and opening files without editing them.
-      </p>
-
-      <div class="rank">
-        🥉 Junior Procrastinator — “I will do it soon.”<br>
-        🥈 Senior Delay Engineer — “Almost done.”<br>
-        🥇 Principal Deadline Dodger — “Just checking one thing.”<br>
-        🏆 <strong>Current rank: Chief Executive Procrastination Officer</strong><br><br>
-        Recommended intervention:<br>
-        ✅ Close unrelated tabs.<br>
-        ✅ Stop pretending to organize files.<br>
-        ✅ Reply to the email before it becomes a historical document.<br>
-        ✅ Start the task before the task starts chasing you.
-      </div>
-
-      <div class="buttons">
-        <button id="promise" onclick="promiseWork()">Fine... I’ll Work Now</button>
-        <button id="wrong">This AI Is Wrong</button>
-        <div class="msg" id="message"></div>
-      </div>
+    <section class="conclusion">
+      <h2>Conclusion: HIGH PROCRASTINATION LEVEL DETECTED</h2>
+      <p>Productivity Score: <strong>18%</strong> | Global Ranking: <strong>Top 2% Procrastinators</strong></p>
+      <p>Recommendation: <strong>Immediate action required.</strong></p>
     </section>
 
-    <div class="footer">
-      This page is a joke. No real GitHub, Slack, Jira, browser, employee, or productivity data is accessed.
+    <div class="buttons">
+      <button id="workBtn" onclick="acceptWork()">✅ Fine, I Will Work</button>
+      <button id="appealBtn">❌ Appeal Decision</button>
     </div>
+
+    <div class="message" id="message"></div>
+    <div class="note">This is a joke page. No real productivity was analyzed.</div>
   </main>
 
   <script>
-    const terminal = document.getElementById("terminal");
-    const lines = [
-      ["[init] Booting AI Productivity Intelligence v12.0...", "blue"],
-      ["[auth] Connecting to imaginary GitHub API... ✓", "green"],
-      ["[auth] Connecting to imaginary Jira API... ✓", "green"],
-      ["[auth] Connecting to imaginary Slack API... ✓", "green"],
-      ["[scan] Analyzing commit history...", "blue"],
-      ["[warn] Commits today: 0", "yellow"],
-      ["[scan] Measuring coffee-to-code ratio...", "blue"],
-      ["[ok] Coffee signal is unusually strong.", "green"],
-      ["[scan] Counting browser tabs...", "blue"],
-      ["[warn] 48 tabs found. 46 classified as emotional support tabs.", "yellow"],
-      ["[scan] Searching excuses database...", "blue"],
-      ["[match] 'I'll start after lunch' detected.", "yellow"],
-      ["[match] 'Just checking email quickly' detected.", "yellow"],
-      ["[critical] Deadline proximity: dangerously close.", "red"],
-      ["[ml] Running Large Productivity Model...", "blue"],
-      ["[result] Abnormal procrastination pattern confirmed.", "red"]
-    ];
-
-    lines.forEach((item, i) => {
-      setTimeout(() => {
-        const div = document.createElement("div");
-        div.className = "line " + item[1];
-        div.textContent = item[0];
-        terminal.appendChild(div);
-      }, i * 620);
-    });
-
-    let load = 0;
-    const loading = document.getElementById("loading");
-    const pct = document.getElementById("pct");
-    const loadTimer = setInterval(() => {
-      load += 2;
-      if (load >= 100) {
-        load = 100;
-        clearInterval(loadTimer);
-      }
-      loading.style.width = load + "%";
-      pct.textContent = load + "%";
-    }, 120);
-
-    let score = 0;
-    const scoreEl = document.getElementById("score");
-    const circle = document.getElementById("circle");
-
-    const scoreTimer = setInterval(() => {
-      score += 1;
-      if (score >= 99) {
-        score = 99;
-        clearInterval(scoreTimer);
-      }
-      scoreEl.textContent = score + "%";
-      circle.style.background = `conic-gradient(#ffffff ${score * 3.6}deg, rgba(255,255,255,0.12) 0deg)`;
-    }, 90);
-
-    setTimeout(() => {
-      document.getElementById("reveal").style.display = "block";
-      document.getElementById("reveal").scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 10300);
-
-    const wrong = document.getElementById("wrong");
+    const appealBtn = document.getElementById("appealBtn");
     const message = document.getElementById("message");
 
-    wrong.addEventListener("mouseover", () => {
-      wrong.style.left = (Math.random() * 330 - 165) + "px";
-      wrong.style.top = (Math.random() * 130 - 65) + "px";
-      message.textContent = "The AI refuses to accept unsupported claims.";
+    appealBtn.addEventListener("mouseover", moveButton);
+    appealBtn.addEventListener("touchstart", moveButton);
+
+    function moveButton() {
+      const x = Math.random() * 500 - 250;
+      const y = Math.random() * 220 - 110;
+      appealBtn.style.left = x + "px";
+      appealBtn.style.top = y + "px";
+      message.textContent = "Appeal system unavailable. Please accept the diagnosis.";
+    }
+
+    appealBtn.addEventListener("click", function () {
+      message.textContent = "Appeal denied. Evidence is too strong.";
     });
 
-    wrong.addEventListener("click", () => {
-      message.textContent = "Appeal denied. The evidence is emotionally accurate.";
-    });
-
-    function promiseWork() {
-      message.textContent = "Great. The deadline has accepted your apology. Estimated relapse: 17 minutes.";
+    function acceptWork() {
+      message.textContent = "Excellent. Deadline has been notified. Please begin working immediately.";
       confetti();
     }
 
     function confetti() {
-      for (let i = 0; i < 150; i++) {
+      for (let i = 0; i < 90; i++) {
         const piece = document.createElement("div");
         piece.style.position = "fixed";
         piece.style.left = Math.random() * 100 + "vw";
-        piece.style.top = "-15px";
-        piece.style.width = Math.random() * 9 + 5 + "px";
-        piece.style.height = Math.random() * 13 + 7 + "px";
+        piece.style.top = "-12px";
+        piece.style.width = "8px";
+        piece.style.height = "14px";
         piece.style.background = "white";
-        piece.style.opacity = Math.random() * 0.85 + 0.15;
+        piece.style.opacity = Math.random() * 0.8 + 0.2;
         piece.style.borderRadius = "3px";
         piece.style.transform = "rotate(" + Math.random() * 360 + "deg)";
-        piece.style.animation = "fall " + (Math.random() * 2.5 + 2) + "s linear forwards";
+        piece.style.animation = "fall " + (Math.random() * 2 + 2.3) + "s linear forwards";
         document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 5500);
+        setTimeout(() => piece.remove(), 4500);
       }
     }
 
@@ -515,12 +305,13 @@
     style.textContent = `
       @keyframes fall {
         to {
-          transform: translateY(112vh) rotate(950deg);
+          transform: translateY(110vh) rotate(800deg);
           opacity: 0;
         }
       }
     `;
     document.head.appendChild(style);
   </script>
+
 </body>
 </html>
